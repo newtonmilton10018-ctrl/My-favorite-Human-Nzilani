@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ For Nzilani ✨ | Block Busters Love Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #fdeff2 0%, #ffe0e7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating hearts animation */
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .floating-heart {
+            position: fixed;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatHeart 4s ease-out forwards;
+        }
+
+        .container {
+            max-width: 620px;
+            width: 100%;
+            background: rgba(255, 250, 252, 0.96);
+            border-radius: 70px 70px 85px 85px;
+            padding: 35px 28px 45px;
+            box-shadow: 0 25px 45px rgba(255, 80, 140, 0.25);
+            text-align: center;
+            backdrop-filter: blur(2px);
+            border: 2px solid rgba(255, 200, 215, 0.9);
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #e84373;
+            font-size: 2.4rem;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 0 #ffe2ec;
+        }
+
+        .subtitle {
+            color: #f25a8e;
+            font-size: 1.05rem;
+            font-weight: 500;
+            background: #fff0f5cc;
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 28px;
+        }
+
+        /* mood section */
+        .mood-section {
+            background: #fff6f9;
+            border-radius: 55px;
+            padding: 25px 20px;
+            margin-bottom: 32px;
+            box-shadow: inset 0 1px 4px #ffe2ec, 0 12px 22px rgba(231, 90, 130, 0.12);
+        }
+
+        .mood-label {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #e84373;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .bar-container {
+            background-color: #ffe2ec;
+            border-radius: 60px;
+            height: 34px;
+            overflow: hidden;
+            margin: 18px 0 12px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .mood-bar {
+            background: linear-gradient(90deg, #ffb6d1, #ff7aa8);
+            width: 42%;
+            height: 100%;
+            border-radius: 60px;
+            transition: width 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 18px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-shadow: 0 0 3px #b13e62;
+        }
+
+        .mood-percent {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #db3d74;
+            margin: 12px 0 16px;
+            background: #ffeef4;
+            display: inline-block;
+            padding: 4px 24px;
+            border-radius: 70px;
+        }
+
+        .heal-btn {
+            background: #ff85af;
+            border: none;
+            color: white;
+            font-size: 1.18rem;
+            font-weight: bold;
+            padding: 12px 32px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px #ffb0c6;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .heal-btn:hover {
+            background: #ff5f95;
+            transform: scale(1.02);
+        }
+
+        .heal-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* game section */
+        .game-section {
+            background: #fff4f8;
+            border-radius: 55px;
+            padding: 28px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 12px 24px rgba(231, 90, 130, 0.1);
+        }
+
+        .game-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #d43f6b, #aa2e55);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .click-area {
+            background: linear-gradient(145deg, #ffe2f0, #ffd3e4);
+            padding: 35px 20px;
+            border-radius: 70px;
+            margin: 22px 0;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            border: 2px solid #ffb7cf;
+            box-shadow: 0 6px 0 #e7a0bb;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .click-area:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #e7a0bb;
+            background: #ffcade;
+        }
+
+        /* ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .click-count {
+            font-size: 2.3rem;
+            font-weight: bold;
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 6px 28px;
+            border-radius: 100px;
+            color: #c73f69;
+            margin: 12px 0;
+        }
+
+        .dynamic-message {
+            background: #ffeef4;
+            border-radius: 70px;
+            padding: 14px 18px;
+            color: #c03a63;
+            font-weight: 500;
+            margin-top: 18px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* love letter reveal */
+        .love-letter {
+            background: linear-gradient(135deg, #fff5f8, #ffeef4);
+            border-radius: 40px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px dashed #ff85af;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-letter:hover {
+            transform: scale(1.02);
+            background: #fff0f5;
+        }
+
+        .love-letter h3 {
+            color: #e84373;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .love-letter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            color: #c73f69;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .love-letter.open .love-letter-content {
+            max-height: 300px;
+        }
+
+        /* progress hearts */
+        .progress-hearts {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+            font-size: 1.3rem;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #f087ae;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* secret toast */
+        .secret-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e84373;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            max-width: 85vw;
+            text-align: center;
+            z-index: 999;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            animation: floatUp 0.3s ease;
+            font-size: 0.95rem;
+            backdrop-filter: blur(8px);
+            background-color: #e84373e6;
+        }
+
+        @keyframes floatUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px 18px 35px;
+            }
+            .game-title {
+                font-size: 1.7rem;
+            }
+            .click-count {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+    
+    <div class="container">
+        <h1>✨ For Nzilani ✨</h1>
+        <div class="subtitle">💗 your personal sunset universe 💗</div>
+
+        <!-- Heart progress indicator -->
+        <div class="progress-hearts" id="heartProgress">
+            💔💔💔💔💔
+        </div>
+
+        <!-- Mood bar for Nzilani -->
+        <div class="mood-section">
+            <div class="mood-label">
+                <span>💖</span> Nzilani's Mood Bar <span>💖</span>
+            </div>
+            <div class="bar-container">
+                <div class="mood-bar" id="moodBar">42%</div>
+            </div>
+            <div class="mood-percent" id="moodPercent">42%</div>
+            <button class="heal-btn" id="healBtn">
+                🌸 Click to heal her mood 🌸
+            </button>
+        </div>
+
+        <!-- Block Busters section -->
+        <div class="game-section">
+            <div class="game-title">
+                🧩 Block Busters 🎮
+            </div>
+            <div class="click-area" id="clickArea">
+                ✨ Tap for extra love boost ✨<br>
+                <span style="font-size: 0.85rem;">💎 bust a block for her 💎</span>
+            </div>
+            <div class="click-count">
+                💘 Block Busters combo: <span id="clickCounter">0</span> clicks 💘
+            </div>
+            <div class="dynamic-message" id="dynamicMessage">
+                “Every block you bust heals my heart” — Nzilani's ultimate squad
+            </div>
+        </div>
+
+        <!-- Secret Love Letter (click to reveal) -->
+        <div class="love-letter" id="loveLetter">
+            <h3>💌 Secret Love Letter for Nzilani 💌</h3>
+            <div style="font-size: 0.8rem; color: #ff85af;">✨ click to reveal ✨</div>
+            <div class="love-letter-content" id="loveLetterContent">
+                <p>💗 My dearest Nzilani,</p>
+                <p>Every block you bust makes my heart race faster. You're not just my favorite player — you're my favorite person in every universe.</p>
+                <p>You make my world brighter, my days sweeter, and my life infinitely better just by being in it.</p>
+                <p>💕 I love you more than all the blocks in Block Busters! 💕</p>
+                <p style="margin-top: 10px;">— Forever yours, with all my heart 💋</p>
+            </div>
+        </div>
+
+        <footer>💕 made with blocks & love for you 💕</footer>
+    </div>
+
+    <script>
+        // ========================
+        // 💗 ROMANTIC EDITION FOR NZILANI 💗
+        // ========================
+        let mood = 42;
+        let clicks = 0;
+        
+        // Confetti system
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        let particles = [];
+        
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ff85af', '#ffb6c1', '#ff1493', '#ff69b4'];
+            for(let i = 0; i < 100; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    speedY: Math.random() * 5 + 3,
+                    speedX: (Math.random() - 0.5) * 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+            animateConfetti();
+        }
+        
+        function animateConfetti() {
+            if(particles.length === 0) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let stillActive = false;
+            
+            for(let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+                
+                if(p.y < canvas.height + 100) {
+                    stillActive = true;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                    ctx.restore();
+                }
+            }
+            
+            particles = particles.filter(p => p.y < canvas.height + 100);
+            if(stillActive) requestAnimationFrame(animateConfetti);
+        }
+        
+        // Floating hearts on click
+        function createFloatingHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = ['💗', '💖', '💕', '💓', '💘', '💝'][Math.floor(Math.random() * 6)];
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        
+        // Ripple effect
+        function createRipple(event, element) {
+            const rect = element.getBoundingClientRect();
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (event.clientX - rect.left - size/2) + 'px';
+            ripple.style.top = (event.clientY - rect.top - size/2) + 'px';
+            element.style.position = 'relative';
+            element.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+        
+        // ========================
+        // 💌 ROMANTIC SECRET MESSAGES FOR NZILANI
+        // ========================
+        const milestoneMessages = {
+            5: "🎉 5 blocks! You're my favorite player, Nzilani! 🎉",
+            10: "💗 10 combos! Every tap makes me fall for you more 💗",
+            21: "✨ 21 clicks — you have my whole heart ✨",
+            35: "💎 Nzilani, you're the treasure I've been searching for! 💎",
+            50: "🌟 50 blocks! I love you more every single day 🌟",
+            69: "😏 69 clicks... I love you, you beautiful soul 😏💕",
+            75: "🎈 75 combos — you're pure magic, my love! 🎈",
+            100: "💖💖💖 100 CLICKS! WILL YOU BE MINE FOREVER? 💖💖💖"
+        };
+        
+        // Romantic mood messages
+        const moodMessages = {
+            50: "🌸 Nzilani, you make my world bloom like spring 🌸",
+            60: "💫 At 60% — you light up my darkest days 💫",
+            75: "⭐ 75%! You're the star of my universe, Nzilani! ⭐",
+            90: "💖 90%! My heart beats only for you, Nzilani! 💖",
+            100: "🎀💯 100% MOOD! NZILANI, I LOVE YOU WITH ALL MY HEART! 💯🎀"
+        };
+        
+        // Deep romantic secret messages (random)
+        const romanticMessages = [
+            "💌 Nzilani, you're the reason I believe in love 💌",
+            "🧩 My heart is a puzzle, and you're the missing piece 🧩",
+            "🌈 Every color is brighter when you're around 🌈",
+            "💫 You're not just my girlfriend — you're my home 💫",
+            "🎀 I'd bust a thousand blocks just to see you smile 🎀",
+            "💗 Loving you is the easiest thing I've ever done 💗",
+            "🌙 You're my dream come true, Nzilani 🌙",
+            "💋 Every day with you is Valentine's Day 💋",
+            "🌟 You're the queen of my heart and my high score 🌟",
+            "💕 I fall in love with you more with every click 💕"
+        ];
+        
+        // Personal compliments for Nzilani
+        const compliments = [
+            "✨ Nzilani, you're absolutely stunning today! ✨",
+            "💎 Your smile is my favorite view 💎",
+            "🎵 You make my heart sing, Nzilani 🎵",
+            "💖 You're the best thing that's ever happened to me 💖",
+            "🌸 Beautiful inside and out — that's you, Nzilani 🌸"
+        ];
+        
+        // DOM elements
+        const moodBar = document.getElementById('moodBar');
+        const moodPercent = document.getElementById('moodPercent');
+        const healBtn = document.getElementById('healBtn');
+        const clickArea = document.getElementById('clickArea');
+        const clickCounter = document.getElementById('clickCounter');
+        const dynamicMessage = document.getElementById('dynamicMessage');
+        const heartProgress = document.getElementById('heartProgress');
+        const loveLetter = document.getElementById('loveLetter');
+        const loveLetterContent = document.getElementById('loveLetterContent');
+        
+        // Update heart progress display
+        function updateHeartProgress() {
+            const heartCount = Math.floor(mood / 20);
+            const fullHearts = '💖'.repeat(heartCount);
+            const emptyHearts = '💔'.repeat(5 - heartCount);
+            heartProgress.innerHTML = fullHearts + emptyHearts;
+        }
+        
+        // Show secret message
+        function showSecretMessage(message, isSpecial = false) {
+            const existingToast = document.querySelector('.secret-toast');
+            if (existingToast) existingToast.remove();
+            const toast = document.createElement('div');
+            toast.className = 'secret-toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+            
+            // If it's a special message, trigger confetti
+            if(isSpecial || message.includes('100') || message.includes('LOVE')) {
+                createConfetti();
+                setTimeout(() => particles = [], 4000);
+            }
+        }
+        
+        // Update mood
+        function updateMood() {
+            let percentValue = Math.floor(mood);
+            moodBar.style.width = percentValue + '%';
+            moodBar.textContent = percentValue + '%';
+            moodPercent.textContent = percentValue + '%';
+            updateHeartProgress();
+            
+            if (mood < 30) {
+                moodBar.style.background = "linear-gradient(90deg, #ff8585, #ff5c7a)";
+            } else if (mood < 70) {
+                moodBar.style.background = "linear-gradient(90deg, #ffb0c7, #ff7aa8)";
+            } else {
+                moodBar.style.background = "linear-gradient(90deg, #fdc7a0, #ffaa88)";
+            }
+            
+            if (moodMessages[percentValue]) {
+                showSecretMessage(moodMessages[percentValue], percentValue === 100);
+                dynamicMessage.innerHTML = "✨ " + moodMessages[percentValue] + " ✨";
+                setTimeout(() => {
+                    dynamicMessage.innerHTML = "“Every block you bust heals my heart” — Nzilani's ultimate squad";
+                }, 5000);
+            }
+        }
+        
+        // Heal button
+        healBtn.addEventListener('click', (e) => {
+            createRipple(e, healBtn);
+            mood = Math.min(100, mood + 7);
+            updateMood();
+            
+            if (Math.random() < 0.3) {
+                const romanticMsg = romanticMessages[Math.floor(Math.random() * romanticMessages.length)];
+                showSecretMessage(romanticMsg);
+            }
+            
+            healBtn.style.transform = 'scale(0.94)';
+            setTimeout(() => healBtn.style.transform = '', 130);
+        });
+        
+        // Click area - main interaction
+        clickArea.addEventListener('click', (e) => {
+            createRipple(e, clickArea);
+            
+            // Get click position for floating heart
+            const rect = clickArea.getBoundingClientRect();
+            const x = e.clientX;
+            const y = e.clientY;
+            createFloatingHeart(x, y);
+            
+            clicks++;
+            clickCounter.textContent = clicks;
+            mood = Math.min(100, mood + 2);
+            updateMood();
+            
+            if (milestoneMessages[clicks]) {
+                showSecretMessage(milestoneMessages[clicks], clicks === 100);
+                dynamicMessage.innerHTML = "🎯 " + milestoneMessages[clicks] + " 🎯";
+                setTimeout(() => {
+                    dynamicMessage.innerHTML = "“Every block you bust heals my heart” — Nzilani's ultimate squad";
+                }, 5000);
+            }
+            
+            if (Math.random() < 0.25) {
+                const msg = [...romanticMessages, ...compliments][Math.floor(Math.random() * (romanticMessages.length + compliments.length))];
+                showSecretMessage(msg);
+            }
+            
+            clickArea.style.background = "#ffc6dd";
+            setTimeout(() => {
+                clickArea.style.background = "linear-gradient(145deg, #ffe2f0, #ffd3e4)";
+            }, 110);
+        });
+        
+        // Love letter reveal
+        loveLetter.addEventListener('click', () => {
+            loveLetter.classList.toggle('open');
+            if(loveLetter.classList.contains('open')) {
+                showSecretMessage("💖 You found my secret love letter, Nzilani! I love you! 💖");
+                createConfetti();
+            }
+        });
+        
+        // Background floating hearts generator
+        setInterval(() => {
+            if(Math.random() < 0.3) {
+                const x = Math.random() * window.innerWidth;
+                createFloatingHeart(x, window.innerHeight);
+            }
+        }, 3000);
+        
+        updateMood();
+        
+        // Handle window resize for canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
